@@ -55,9 +55,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="c">
 <h2>Öğrenci bilgileri</h2>
 <div class="g">
-<label>Okul numarası<input id="no" inputmode="numeric" autocomplete="off"></label>
 <label>Sınıf<select id="sinif"><option value="">Seç</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
 <label>Şube<input id="sube" maxlength="3" placeholder="A, B, C…" autocomplete="off"></label>
+<label>Cinsiyet<select id="cinsiyet"><option value="">Seç</option><option>Kız</option><option>Erkek</option><option>Belirtmek istemiyorum</option></select></label>
 </div>
 </div>
 <div class="c"><h2><span class="dot d"></span>Doğrudan su kullanımı</h2><p class="s">Okulda musluktan kullandığın su. Bilmiyorsan en yakın tahmini yaz.</p><div class="g" id="qD"></div></div>
@@ -116,18 +116,18 @@ function live(){var r=calc(answers());$('lD').textContent=r.d;$('lI').textConten
 document.querySelectorAll('#vF input,#vF select').forEach(function(e){e.addEventListener('input',live)});
 
 
-var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzSse7gDXuHw4pWzcdTlzb2SAMPbJj6Sth8qbLhR6tTH4ep5UMga4cwiIYcyv5MGWDAow/exec';
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzZhXKcYm_YVEcWnIgoLrSvyi190sEwZ9Gj1WchVO1j96vjVD4Upm9fEUYrv8j-vZj5/exec';
 var busy=false;
-function reset(){['no','sube'].forEach(function(k){$(k).value=''});$('sinif').value='';
+function reset(){$('sube').value='';$('sinif').value='';$('cinsiyet').value='';
  DIRECT.concat(INDIRECT).forEach(function(q){var e=$('q_'+q.id);e.value=q.sel?q.sel[0][0]:'0'});live()}
 $('kaydet').onclick=function(){
  if(busy)return;
- var no=$('no').value.trim(),sinif=$('sinif').value,sube=$('sube').value.trim().toLocaleUpperCase('tr');
+ var sinif=$('sinif').value,sube=$('sube').value.trim().toLocaleUpperCase('tr'),cinsiyet=$('cinsiyet').value;
  var err=$('err');
- if(!no||!sinif||!sube){err.textContent='Okul numarası, sınıf ve şube alanlarını doldur.';return}
+ if(!sinif||!sube||!cinsiyet){err.textContent='Sınıf, şube ve cinsiyet alanlarını doldur.';return}
  if(SCRIPT_URL.indexOf('https://script.google.com/')!==0){err.textContent='Sayfa henüz kayıt tablosuna bağlanmamış.';return}
  var a=answers(),r=calc(a);
- var rec={zaman:new Date().toISOString(),no:no,sinif:sinif,sube:sube,dogrudan:r.d,dolayli:r.i,toplam:r.d+r.i};
+ var rec={zaman:new Date().toISOString(),sinif:sinif,sube:sube,cinsiyet:cinsiyet,dogrudan:r.d,dolayli:r.i,toplam:r.d+r.i};
  DIRECT.concat(INDIRECT).forEach(function(q){rec[q.id]=a[q.id]});
  busy=true;$('kaydet').disabled=true;err.textContent='Gönderiliyor…';
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
