@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okul İçi Su Tüketimi</title>
+<style>
+:root{--bg:#f3f8fa;--card:#fff;--ink:#12303a;--mut:#5b7480;--line:#d5e3e9;--dir:#1f7fb8;--ind:#e0903a;--acc:#0b5f86;--onacc:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b21;--card:#16272f;--ink:#e3f0f5;--mut:#92aab5;--line:#294049;--dir:#4fb3e6;--ind:#f0a85c;--acc:#4fb3e6;--onacc:#06232f}}
+:root[data-theme="dark"]{--bg:#0e1b21;--card:#16272f;--ink:#e3f0f5;--mut:#92aab5;--line:#294049;--dir:#4fb3e6;--ind:#f0a85c;--acc:#4fb3e6;--onacc:#06232f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+.w{max-width:900px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 4px}
+h2{font-size:1.25rem;margin:0 0 10px}
+p.s{color:var(--mut);margin:0 0 16px}
+nav{display:flex;gap:8px;margin:14px 0 18px}
+nav button{font:inherit;padding:9px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:.92rem;color:var(--ink)}
+label small{display:block;color:var(--mut);font-size:.8rem}
+input,select{width:100%;font:inherit;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.b{font:inherit;font-weight:bold;padding:12px 22px;border:0;border-radius:8px;background:var(--acc);color:var(--onacc);cursor:pointer}
+.live{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:2px solid var(--acc);border-radius:10px;padding:10px 14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.d{background:var(--dir)}.i{background:var(--ind)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.k b{display:block;font-size:1.5rem}
+.k span{color:var(--mut);font-size:.82rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line);min-width:90px}
+.bar i{display:block}
+.msg{padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1rem}
+.empty{color:var(--mut);margin:4px 0}
+.nm{font:inherit;background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Okul İçi Su Tüketimi</h1>
+<p class="s">Okulda geçirdiğin bir günde ne kadar su kullanıyorsun? Yalnızca okul içindeki kullanımını düşün; evdeki kullanımı sayma.</p>
+
+<section id="vF">
+<div class="c">
+<h2>Öğrenci bilgileri</h2>
+<div class="g">
+<label>Okul numarası<input id="no" inputmode="numeric" autocomplete="off"></label>
+<label>Sınıf<select id="sinif"><option value="">Seç</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label>Şube<input id="sube" maxlength="3" placeholder="A, B, C…" autocomplete="off"></label>
+</div>
+</div>
+<div class="c"><h2><span class="dot d"></span>Doğrudan su kullanımı</h2><p class="s">Okulda musluktan kullandığın su. Bilmiyorsan en yakın tahmini yaz.</p><div class="g" id="qD"></div></div>
+<div class="c"><h2><span class="dot i"></span>Dolaylı su kullanımı</h2><p class="s">Okulda yediğin, içtiğin ve kullandığın ürünlerin üretimi için harcanan gizli su.</p><div class="g" id="qI"></div></div>
+<div class="live">
+<div><span class="dot d"></span>Doğrudan <b id="lD">0</b> L &nbsp; <span class="dot i"></span>Dolaylı <b id="lI">0</b> L &nbsp; Toplam <b id="lT">0</b> L/okul günü</div>
+<button class="b" id="kaydet">Sonucu kaydet</button>
+</div>
+<p id="err" class="empty" role="alert"></p>
+</section>
+
+</div>
+
+<script>
+(function(){
+var DIRECT=[
+{id:'wc_kez',t:'Okulda günde kaç kez tuvalet sifonu çekiyorsun?',u:'kez',max:15,v:0},
+{id:'el_kez',t:'Okulda günde kaç kez elini yıkıyorsun?',u:'kez',max:20,v:0},
+{id:'el_musluk',t:'El yıkarken sabunlama sırasında musluk açık kalıyor mu?',sel:[['kapali','Hayır, kapatıyorum'],['acik','Evet, açık kalıyor']]},
+{id:'icme',t:'Okulda günde kaç pet şişe (0,5 litre) su içiyorsun?',u:'şişe',max:10,v:0},
+{id:'sise',t:'Okulda günde kaç kez matara/şişeni musluktan dolduruyorsun?',u:'kez',max:10,v:0}
+];
+var INDIRECT=[
+{id:'tavuk',t:'Okulda haftada kaç porsiyon (100 g) tavuk yiyorsun?',u:'porsiyon',max:20,v:0},
+{id:'sut',t:'Okulda günde kaç adet (kutu/şişe/kase) süt, ayran veya yoğurt tüketiyorsun?',u:'adet',max:10,v:0},
+{id:'ekmek',t:'Okulda günde kaç dilim ekmek/simit/tost yiyorsun?',u:'adet',max:10,v:0},
+{id:'sebze',t:'Okulda günde kaç porsiyon meyve-sebze yiyorsun?',u:'porsiyon',max:10,v:0},
+{id:'cikolata',t:'Okulda haftada kaç çikolata/gofret/bisküvi (50 g) yiyorsun?',u:'adet',max:30,v:0},
+{id:'cay',t:'Okulda günde kaç çay içiyorsun?',u:'adet',max:10,v:0},
+{id:'kahve',t:'Okulda günde kaç fincan kahve içiyorsun?',u:'fincan',max:10,v:0},
+{id:'kagit',t:'Okulda günde kaç sayfa kâğıt kullanıyorsun (not, fotokopi, çıktı)?',u:'sayfa',max:100,v:0}
+];
+function calc(a){
+ var n=function(k){return Number(a[k])||0};
+ var d=n('wc_kez')*6+n('el_kez')*(a.el_musluk==='acik'?4:2)+n('icme')*0.5+n('sise')*0.5;
+ var i=n('tavuk')*430/5+n('sut')*200+n('ekmek')*40+n('sebze')*60+n('cikolata')*850/5+n('cay')*30+n('kahve')*140+n('kagit')*10;
+ return {d:Math.round(d),i:Math.round(i)};
+}
+var $=function(x){return document.getElementById(x)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function build(list,box){
+ box.innerHTML=list.map(function(q){
+  if(q.sel)return '<label>'+esc(q.t)+'<select id="q_'+q.id+'">'+q.sel.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></label>';
+  return '<label>'+esc(q.t)+'<small>'+q.u+' (0–'+q.max+')</small><input type="number" min="0" max="'+q.max+'" step="any" inputmode="decimal" value="0" id="q_'+q.id+'"></label>';
+ }).join('');
+}
+build(DIRECT,$('qD'));build(INDIRECT,$('qI'));
+function answers(){
+ var a={};DIRECT.concat(INDIRECT).forEach(function(q){
+  var e=$('q_'+q.id);var v=e.value;
+  if(!q.sel){v=Math.min(q.max,Math.max(0,parseFloat(v)||0))}
+  a[q.id]=v;});
+ return a;
+}
+function live(){var r=calc(answers());$('lD').textContent=r.d;$('lI').textContent=r.i;$('lT').textContent=r.d+r.i}
+document.querySelectorAll('#vF input,#vF select').forEach(function(e){e.addEventListener('input',live)});
+
+
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbzSse7gDXuHw4pWzcdTlzb2SAMPbJj6Sth8qbLhR6tTH4ep5UMga4cwiIYcyv5MGWDAow/exec';
+var busy=false;
+function reset(){['no','sube'].forEach(function(k){$(k).value=''});$('sinif').value='';
+ DIRECT.concat(INDIRECT).forEach(function(q){var e=$('q_'+q.id);e.value=q.sel?q.sel[0][0]:'0'});live()}
+$('kaydet').onclick=function(){
+ if(busy)return;
+ var no=$('no').value.trim(),sinif=$('sinif').value,sube=$('sube').value.trim().toLocaleUpperCase('tr');
+ var err=$('err');
+ if(!no||!sinif||!sube){err.textContent='Okul numarası, sınıf ve şube alanlarını doldur.';return}
+ if(SCRIPT_URL.indexOf('https://script.google.com/')!==0){err.textContent='Sayfa henüz kayıt tablosuna bağlanmamış.';return}
+ var a=answers(),r=calc(a);
+ var rec={zaman:new Date().toISOString(),no:no,sinif:sinif,sube:sube,dogrudan:r.d,dolayli:r.i,toplam:r.d+r.i};
+ DIRECT.concat(INDIRECT).forEach(function(q){rec[q.id]=a[q.id]});
+ busy=true;$('kaydet').disabled=true;err.textContent='Gönderiliyor…';
+ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)})
+  .then(function(){err.textContent='Teşekkürler, kaydın alındı.';reset();err.scrollIntoView()})
+  .catch(function(){err.textContent='Kayıt gönderilemedi. İnternet bağlantını kontrol edip tekrar dene.'})
+  .then(function(){busy=false;$('kaydet').disabled=false});
+};
+live();
+})();
+</script>
+</body>
+</html>
